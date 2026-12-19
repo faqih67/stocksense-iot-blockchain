@@ -1,24 +1,84 @@
-# StockSense — Dashboard IoT Gudang Restoran
+# StockSense
 
-Prototype web dengan HTML, CSS, JavaScript murni. Tidak memerlukan npm, database atau koneksi internet.
+IoT and Blockchain-Based Restaurant Inventory
+Monitoring System.
 
-## Cara menjalankan
-1. Ekstrak ZIP.
-2. Buka folder `restaurant-iot-dashboard` di Visual Studio Code (File > Open Folder).
-3. Buka `index.html` di browser dengan klik dua kali melalui File Explorer, atau gunakan ekstensi Live Server di VS Code dan klik kanan `index.html` > Open with Live Server.
-4. Gunakan menu Dashboard, Stok bahan, Perangkat IoT, Notifikasi, Riwayat stok.
+## Features
 
-## Menguji fungsi
-- Tambah bahan, ubah jumlah, atau gunakan tombol +/− untuk stok masuk dan keluar. Stok tidak boleh negatif dan kode bahan harus unik.
-- Turunkan stok hingga sama dengan atau di bawah batas minimum untuk memunculkan peringatan.
-- Pada Perangkat IoT, masukkan suhu cold storage 8 °C, freezer -12 °C atau kelembapan 80% untuk menguji peringatan sensor. Tombol Simulasikan sensor menghasilkan pembacaan acak.
-- Riwayat stok dapat diekspor ke CSV.
-- Data awal adalah contoh; perubahan disimpan menggunakan localStorage di browser yang sama. Untuk reset, hapus data situs/localStorage key `stocksense-v1`.
+- Food Inventory Management
+- MQTT Sensor Simulation
+- Automatic Low Stock Alerts
+- SHA256 Data Hashing
+- Solidity Smart Contract
+- Hardhat Local Blockchain
+- Blockchain Transaction Monitoring
+- Data Integrity Verification
 
-## Struktur file
-- index.html: struktur halaman dan dialog.
-- style.css: desain responsif.
-- app.js: logika inventaris, simulasi, notifikasi dan penyimpanan lokal.
+## Technologies
 
-## Batasan
-Belum terhubung ke perangkat IoT fisik, belum memakai database server, autentikasi atau multi-user, dan tidak memantau saat halaman ditutup. Tanggal kedaluwarsa diinput manual, bukan dideteksi sensor. Batas sensor adalah asumsi untuk demonstrasi, bukan pengganti SOP keamanan pangan restoran. Untuk implementasi nyata, tambahkan ESP32, sensor yang sesuai, MQTT/HTTP, backend, database, autentikasi, dan prosedur kalibrasi.
+- HTML, CSS, JavaScript
+- Node.js and Express.js
+- MQTT.js and Aedes
+- Ethers.js
+- Solidity
+- Hardhat
+- SHA256
+
+## Installation
+
+git clone https://github.com/faqih67/stocksense-iot-blockchain.git
+
+cd stocksense-iot-blockchain
+
+npm.cmd ci
+
+npx.cmd hardhat compile
+
+## How to Run
+
+Open four terminals in Visual Studio Code.
+
+Terminal 1 - Local Blockchain:
+
+npx.cmd hardhat node --hostname 127.0.0.1
+
+Terminal 2 - Deploy Smart Contract and MQTT Broker:
+
+node scripts/deploy.js
+
+node broker.js
+
+Terminal 3 - Backend:
+
+node backend.js
+
+Terminal 4 - IoT Sensor Simulation:
+
+node simulator.js 30
+
+node simulator.js 5
+
+Open the dashboard:
+
+http://127.0.0.1:3000
+
+## Testing Results
+
+- Original data verification: Passed
+- Modified data detection: Passed
+- Blockchain transaction recording: Passed
+- Automatic stock monitoring: Passed
+- Low stock notification: Passed
+
+## Important Notes
+
+This project is an academic local simulation.
+Physical IoT devices and public blockchain
+deployment are not required.
+
+The system uses a local Hardhat blockchain.
+When starting a fresh blockchain, back up
+records.json outside the project folder and
+redeploy the smart contract.
+
+Do not expose this development system publicly.
