@@ -1,0 +1,8 @@
+node_modules/
+artifacts/
+cache/
+deployment.json
+records.json
+.env
+.env.*
+*.log
