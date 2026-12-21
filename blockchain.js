@@ -30,6 +30,7 @@
             </div>
 
             <div class="table-wrap" id="bc-table"></div>
+            <p id="bc-copy-status" role="status"></p>
         </article>
 
         <article class="panel">
@@ -148,13 +149,23 @@
                                 <td>${esc(r.id)}</td>
                                 <td>${esc(r.data.bahan)}</td>
                                 <td>${esc(r.data.stok)}
-                                    ${esc(r.data.satuan)}</td>
-                                <td title="${esc(r.dataHash)}">
-                                    ${esc(r.dataHash.slice(0, 14))}...
-                                </td>
-                                <td title="${esc(r.transactionHash)}">
-                                    ${esc(r.transactionHash.slice(0, 14))}...
-                                </td>
+                                  <td title="${esc(r.dataHash)}">
+    ${esc(r.dataHash.slice(0, 14))}...
+    <button type="button"
+        class="secondary bc-copy-hash"
+        aria-label="Copy SHA256 Hash">
+        Copy
+    </button>
+</td>
+
+<td title="${esc(r.transactionHash)}">
+    ${esc(r.transactionHash.slice(0, 14))}...
+    <button type="button"
+        class="secondary bc-copy-hash"
+        aria-label="Copy Transaction Hash">
+        Copy
+    </button>
+</td>
                                 <td>
                                     ${r.verified
                                         ? pill("Verified", "good")
@@ -241,6 +252,24 @@
 
     document.getElementById("bc-refresh").onclick =
         refreshBlockchain;
+        document.getElementById("bc-table")
+    .addEventListener("click", async (event) => {
+
+        const button = event.target.closest(".bc-copy-hash");
+        if (!button) return;
+
+        const hash = button.closest("td").title;
+        const status = document.getElementById("bc-copy-status");
+
+        try {
+            await navigator.clipboard.writeText(hash);
+            status.textContent = "Hash berhasil disalin!";
+            status.style.color = "green";
+        } catch {
+            status.textContent = "Gagal menyalin hash.";
+            status.style.color = "red";
+        }
+    });
 
     refreshBlockchain();
 
