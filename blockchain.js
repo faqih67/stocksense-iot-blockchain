@@ -148,8 +148,8 @@
                             <tr>
                                 <td>${esc(r.id)}</td>
                                 <td>${esc(r.data.bahan)}</td>
-                                <td>${esc(r.data.stok)}
-                                  <td title="${esc(r.dataHash)}">
+                                <td>${esc(r.data.stok)} ${esc(r.data.satuan)}</td>
+                                <td title="${esc(r.dataHash)}">
     ${esc(r.dataHash.slice(0, 14))}...
     <button type="button"
         class="secondary bc-copy-hash"
